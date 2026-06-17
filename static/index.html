@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Sales Agent MVP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08090a;
+      --panel: rgba(255,255,255,0.03);
+      --panel-strong: #191a1b;
+      --border: rgba(255,255,255,0.08);
+      --border-subtle: rgba(255,255,255,0.05);
+      --text: #f7f8f8;
+      --muted: #8a8f98;
+      --soft: #d0d6e0;
+      --accent: #7170ff;
+      --accent-bg: #5e6ad2;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-feature-settings: 'cv01', 'ss03';
+      background:
+        radial-gradient(circle at top left, rgba(94,106,210,0.18), transparent 25%),
+        radial-gradient(circle at top right, rgba(113,112,255,0.12), transparent 20%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .shell {
+      width: min(1240px, calc(100% - 40px));
+      margin: 32px auto;
+      padding: 24px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      background: rgba(10,11,12,0.78);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+      backdrop-filter: blur(16px);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 24px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-bg), var(--accent));
+      box-shadow: 0 12px 24px rgba(94,106,210,0.35);
+      font-weight: 700;
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.24px; }
+    .brand p, .meta { margin: 0; color: var(--muted); font-size: 13px; }
+    .meta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .pill {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), 0 8px 30px rgba(0,0,0,0.20);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1;
+      letter-spacing: -1.2px;
+      font-weight: 600;
+      max-width: 12ch;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--soft);
+      font-size: 17px;
+      line-height: 1.65;
+      max-width: 58ch;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mini {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border-subtle);
+    }
+    .mini strong { display:block; margin-bottom:6px; font-size:14px; }
+    .mini span { color: var(--muted); font-size: 13px; line-height:1.5; }
+
+    .stats { display: grid; gap: 12px; align-content: start; }
+    .score-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(113,112,255,0.15), rgba(255,255,255,0.03));
+      border: 1px solid rgba(113,112,255,0.32);
+    }
+    .score-box .number {
+      font-size: 58px; line-height: 1; font-weight: 600; letter-spacing: -2px; margin-bottom: 8px;
+    }
+
+    .layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    textarea, select {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.025);
+      color: var(--text);
+      padding: 16px;
+      font: inherit;
+      outline: none;
+    }
+    textarea { min-height: 240px; resize: vertical; line-height: 1.6; }
+    textarea:focus, select:focus {
+      border-color: rgba(113,112,255,0.6);
+      box-shadow: 0 0 0 4px rgba(113,112,255,0.12);
+    }
+
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    button {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      transition: 160ms ease;
+    }
+    button.primary {
+      background: var(--accent-bg);
+      border-color: rgba(130,143,255,0.45);
+      box-shadow: 0 12px 24px rgba(94,106,210,0.28);
+    }
+    button:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.16); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .helper { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: none;
+      font-size: 14px;
+    }
+    .status.show { display: block; }
+    .status.loading { background: rgba(245,158,11,0.12); color: #ffd166; border: 1px solid rgba(245,158,11,0.24); }
+    .status.error { background: rgba(239,68,68,0.12); color: #fecaca; border: 1px solid rgba(239,68,68,0.24); }
+    .status.success { background: rgba(16,185,129,0.12); color: #bbf7d0; border: 1px solid rgba(16,185,129,0.24); }
+
+    .result-grid { display: grid; gap: 12px; }
+    .result {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.025);
+      padding: 16px;
+    }
+    .result label {
+      display: block; margin-bottom: 8px; color: var(--muted); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600;
+    }
+    .result .value { font-size: 15px; line-height: 1.6; color: var(--text); white-space: pre-wrap; }
+
+    .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .kpi {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .kpi .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .data { font-size: 20px; font-weight: 600; letter-spacing: -0.4px; }
+
+    .high { color: #8bffb3; }
+    .mid { color: #ffd166; }
+    .footer-note {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-subtle);
+      color: var(--muted); font-size: 13px; line-height: 1.6;
+    }
+
+    @media (max-width: 960px) {
+      .hero, .layout { grid-template-columns: 1fr; }
+      .meta { justify-content: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .shell { width: calc(100% - 20px); margin: 10px auto; padding: 16px; border-radius: 18px; }
+      .hero h2 { font-size: 34px; }
+      .kpis, .hero-grid { grid-template-columns: 1fr; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">V</div>
+        <div>
+          <h1>Voice Sales Agent</h1>
+          <p>MVP funcional · análisis local · prioridad comercial · siguiente paso</p>
+        </div>
+      </div>
+      <div class="meta">
+        <span class="pill">Modo: clínica / inmobiliaria / agencia</span>
+        <span class="pill">Canal: demo web</span>
+        <span class="pill">Endpoint: /analyze</span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="card">
+        <div class="eyebrow">Capa comercial</div>
+        <h2>Prioriza, responde y mueve el lead sin improvisar.</h2>
+        <p>No es solo una herramienta para redactar. Es una capa comercial para decidir qué lead vale más, qué responder y qué hacer después.</p>
+        <div class="hero-grid">
+          <div class="mini"><strong>Intención</strong><span>Detecta si el lead busca precio, cita, información o seguimiento.</span></div>
+          <div class="mini"><strong>Urgencia</strong><span>Marca qué tan rápido hay que responder para no perder la oportunidad.</span></div>
+          <div class="mini"><strong>Prioridad</strong><span>Ordena a quién atender primero para no quemar tiempo en leads flojos.</span></div>
+          <div class="mini"><strong>Siguiente paso</strong><span>Te dice si empujar a cita, pedir datos o hacer follow-up hoy.</span></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="score-box">
+          <small>Close score</small>
+          <div class="number" id="heroScore">78</div>
+          <div style="font-size:16px;font-weight:600;margin-bottom:8px;">Lead con intención comercial clara</div>
+          <small id="heroSummary">Preguntó precio + disponibilidad esta semana. Buen momento para mover a reserva.</small>
+        </div>
+        <div class="card">
+          <div class="mini" style="margin-bottom:12px;"><strong>Qué vendes</strong><span>Menos retraso, menos caos, más criterio y más probabilidad de cita cerrada.</span></div>
+          <div class="mini"><strong>Qué no vendes</strong><span>No lo presentes como chatbot mágico. Preséntalo como operador comercial asistido.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="card">
+        <div class="eyebrow">Input del lead</div>
+        <h3 style="margin:0 0 10px;font-size:22px;letter-spacing:-0.3px;">Pega aquí un mensaje real</h3>
+        <label for="leadId" style="display:block;margin-bottom:8px;color:var(--muted);font-size:13px;">Lead ID</label>
+        <input id="leadId" type="text" value="lead-demo-001" style="width:100%;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,0.025);color:var(--text);padding:16px;font:inherit;outline:none;margin-bottom:12px;" />
+        <label for="niche" style="display:block;margin-bottom:8px;color:var(--muted);font-size:13px;">Nicho</label>
+        <select id="niche">
+          <option value="clinic">Clínica / salud</option>
+          <option value="realestate">Inmobiliaria</option>
+          <option value="agency">Agencia / B2B</option>
+          <option value="general">General</option>
+        </select>
+        <label for="analysisMode" style="display:block;margin:12px 0 8px;color:var(--muted);font-size:13px;">Modo de análisis</label>
+        <select id="analysisMode">
+          <option value="auto">Auto (usa LLM si hay API key; si no, fallback heurístico)</option>
+          <option value="llm">LLM only</option>
+          <option value="heuristic">Heurístico only</option>
+        </select>
+        <textarea id="leadInput">Hola, vi vuestro anuncio. Quería saber precio para una limpieza dental y si tenéis cita esta semana.</textarea>
+        <div class="row">
+          <button class="primary" id="analyzeBtn">Analizar lead</button>
+          <button id="askAdvisorBtn" type="button">Preguntar al advisor</button>
+          <button type="button" data-example="clinic">Ejemplo clínica</button>
+          <button type="button" data-example="realestate">Ejemplo inmobiliaria</button>
+          <button type="button" data-example="agency">Ejemplo agencia</button>
+        </div>
+        <label for="advisorInput" style="display:block;margin:14px 0 8px;color:var(--muted);font-size:13px;">Pregunta al advisor</label>
+        <textarea id="advisorInput" style="min-height:120px;">¿Qué le respondo para intentar cerrar hoy?</textarea>
+        <div class="helper">MVP recomendado: input simple + análisis estructurado + salida copiable. Ahora también guarda memoria corta por lead dentro de la sesión.</div>
+        <div id="status" class="status"></div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Output del sistema</div>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="label">Urgencia</div>
+            <div class="data high" id="urgencyData">Media-alta</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Prioridad</div>
+            <div class="data high" id="priorityData">Alta</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Close score</div>
+            <div class="data mid" id="scoreData">78/100</div>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="result">
+            <label>Intención</label>
+            <div class="value" id="intentValue">Pedir precio y reservar cita.</div>
+          </div>
+          <div class="result">
+            <label>Respuesta sugerida</label>
+            <div class="value" id="replyValue">Hola, claro. La limpieza tiene un precio desde X€ y sí, esta semana tenemos algunos huecos. Si quieres, te digo disponibilidad exacta y te ayudo a dejar la cita cerrada hoy.</div>
+          </div>
+          <div class="result">
+            <label>Siguiente paso</label>
+            <div class="value" id="nextValue">Ofrecer disponibilidad exacta y mover a cierre de cita en la misma conversación.</div>
+          </div>
+          <div class="result">
+            <label>Follow-up recomendado</label>
+            <div class="value" id="followValue">Si no responde hoy, enviar follow-up corto el mismo día con una opción concreta de horario.</div>
+          </div>
+          <div class="result">
+            <label>Advisor reply</label>
+            <div class="value" id="advisorReplyValue">Pulsa “Preguntar al advisor” para sacar una respuesta comercial usando el contexto del lead.</div>
+          </div>
+          <div class="result">
+            <label>Memoria del lead</label>
+            <div class="value" id="memoryValue">Aquí verás el resumen corto del historial guardado para este lead dentro de la sesión actual.</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="copyReplyBtn">Copiar respuesta</button>
+          <button id="copyFullBtn">Copiar análisis</button>
+          <button id="copyAdvisorBtn">Copiar advisor</button>
+        </div>
+
+        <div class="footer-note">Regla de producto: si una función no ayuda a priorizar, responder, seguir o cerrar, no entra en el MVP.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const examples = {
+      clinic: {
+        niche: 'clinic',
+        text: 'Hola, vi vuestro anuncio. Quería saber precio para una limpieza dental y si tenéis cita esta semana.'
+      },
+      realestate: {
+        niche: 'realestate',
+        text: 'Buenas, vi el piso de 3 habitaciones. ¿Sigue disponible? También quería saber si se puede visitar esta semana.'
+      },
+      agency: {
+        niche: 'agency',
+        text: 'Hola, estamos buscando alguien que nos ayude con captación de leads y seguimiento comercial. ¿Cómo trabajáis?'
+      }
+    };
+
+    const state = {
+      analysis: null
+    };
+
+    const ids = {
+      leadId: document.getElementById('leadId'),
+      niche: document.getElementById('niche'),
+      mode: document.getElementById('analysisMode'),
+      input: document.getElementById('leadInput'),
+      advisorInput: document.getElementById('advisorInput'),
+      analyzeBtn: document.getElementById('analyzeBtn'),
+      askAdvisorBtn: document.getElementById('askAdvisorBtn'),
+      intent: document.getElementById('intentValue'),
+      urgency: document.getElementById('urgencyData'),
+      priority: document.getElementById('priorityData'),
+      score: document.getElementById('scoreData'),
+      heroScore: document.getElementById('heroScore'),
+      heroSummary: document.getElementById('heroSummary'),
+      reply: document.getElementById('replyValue'),
+      next: document.getElementById('nextValue'),
+      follow: document.getElementById('followValue'),
+      advisorReply: document.getElementById('advisorReplyValue'),
+      memory: document.getElementById('memoryValue'),
+      status: document.getElementById('status'),
+      copyReplyBtn: document.getElementById('copyReplyBtn'),
+      copyFullBtn: document.getElementById('copyFullBtn'),
+      copyAdvisorBtn: document.getElementById('copyAdvisorBtn')
+    };
+
+    function setStatus(message, type) {
+      ids.status.textContent = message;
+      ids.status.className = `status show ${type}`;
+    }
+
+    function clearStatus() {
+      ids.status.textContent = '';
+      ids.status.className = 'status';
+    }
+
+    function renderAnalysis(analysis) {
+      state.analysis = analysis;
+      ids.intent.textContent = analysis.intent;
+      ids.urgency.textContent = capitalize(analysis.urgency);
+      ids.priority.textContent = capitalize(analysis.priority);
+      ids.score.textContent = `${analysis.close_score}/100`;
+      ids.heroScore.textContent = analysis.close_score;
+      ids.reply.textContent = analysis.suggested_reply;
+      ids.next.textContent = analysis.next_best_action;
+      ids.follow.textContent = analysis.follow_up;
+      const source = analysis.analysis_source === 'llm'
+        ? `LLM · ${analysis.analysis_model || analysis.analysis_provider || 'remoto'}`
+        : 'heurístico local';
+      ids.heroSummary.textContent = `${capitalize(analysis.intent)} · ${capitalize(analysis.priority)} · ${capitalize(analysis.urgency)} · ${source}.`;
+    }
+
+    function renderMemory(memory) {
+      if (!memory) return;
+      const tail = (memory.history_tail || [])
+        .map(item => `${item.role}: ${item.content}`)
+        .join('\n');
+      ids.memory.textContent = [
+        `Lead ID: ${memory.lead_id}`,
+        `Niche: ${memory.niche}`,
+        `Mensajes guardados: ${memory.message_count}`,
+        '',
+        'Historial corto:',
+        tail || 'Sin historial todavía.'
+      ].join('\n');
+    }
+
+    function capitalize(value) {
+      return value ? value.charAt(0).toUpperCase() + value.slice(1) : '';
+    }
+
+    function setExample(key) {
+      const example = examples[key];
+      ids.niche.value = example.niche;
+      ids.input.value = example.text;
+      clearStatus();
+    }
+
+    async function analyzeLead() {
+      const leadText = ids.input.value.trim();
+      const niche = ids.niche.value;
+      const analysisMode = ids.mode.value;
+      if (!leadText) {
+        setStatus('Pega un lead antes de analizar.', 'error');
+        return;
+      }
+
+      ids.analyzeBtn.disabled = true;
+      setStatus(`Analizando lead en modo ${analysisMode}...`, 'loading');
+
+      try {
+        const response = await fetch('/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lead_text: leadText, niche, analysis_mode: analysisMode })
+        });
+        const payload = await response.json();
+        if (!response.ok || !payload.ok) {
+          throw new Error(payload.error || 'No se pudo analizar el lead');
+        }
+        renderAnalysis(payload.analysis);
+        const sourceLabel = payload.analysis.analysis_source === 'llm' ? 'LLM' : 'heurístico';
+        setStatus(`Lead analizado correctamente (${sourceLabel}).`, 'success');
+      } catch (error) {
+        setStatus(error.message || 'Error al analizar el lead.', 'error');
+      } finally {
+        ids.analyzeBtn.disabled = false;
+      }
+    }
+
+    async function askAdvisor() {
+      const leadId = ids.leadId.value.trim();
+      const leadText = ids.input.value.trim();
+      const niche = ids.niche.value;
+      const analysisMode = ids.mode.value;
+      const message = ids.advisorInput.value.trim();
+
+      if (!leadId) {
+        setStatus('Pon un Lead ID antes de preguntar al advisor.', 'error');
+        return;
+      }
+      if (!message) {
+        setStatus('Escribe una pregunta para el advisor.', 'error');
+        return;
+      }
+
+      ids.askAdvisorBtn.disabled = true;
+      setStatus(`Consultando advisor en modo ${analysisMode}...`, 'loading');
+
+      try {
+        const response = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lead_id: leadId, lead_text: leadText, niche, message, analysis_mode: analysisMode })
+        });
+        const payload = await response.json();
+        if (!response.ok || !payload.ok) {
+          throw new Error(payload.error || 'No se pudo consultar el advisor');
+        }
+        ids.advisorReply.textContent = payload.chat.reply;
+        renderMemory(payload.chat.memory);
+        if (payload.chat.memory && payload.chat.memory.latest_analysis) {
+          renderAnalysis(payload.chat.memory.latest_analysis);
+        }
+        const sourceLabel = payload.chat.chat_source === 'llm' ? 'LLM' : 'heurístico';
+        setStatus(`Advisor respondió correctamente (${sourceLabel}).`, 'success');
+      } catch (error) {
+        setStatus(error.message || 'Error al consultar el advisor.', 'error');
+      } finally {
+        ids.askAdvisorBtn.disabled = false;
+      }
+    }
+
+    async function copyText(text, successMessage) {
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus(successMessage, 'success');
+      } catch (error) {
+        setStatus('No se pudo copiar al portapapeles.', 'error');
+      }
+    }
+
+    document.querySelectorAll('[data-example]').forEach(btn => {
+      btn.addEventListener('click', () => setExample(btn.dataset.example));
+    });
+
+    ids.analyzeBtn.addEventListener('click', analyzeLead);
+    ids.askAdvisorBtn.addEventListener('click', askAdvisor);
+    ids.copyReplyBtn.addEventListener('click', () => copyText(ids.reply.textContent, 'Respuesta copiada.'));
+    ids.copyFullBtn.addEventListener('click', () => {
+      const analysis = state.analysis || {
+        intent: ids.intent.textContent,
+        urgency: ids.urgency.textContent,
+        priority: ids.priority.textContent,
+        close_score: ids.score.textContent,
+        suggested_reply: ids.reply.textContent,
+        next_best_action: ids.next.textContent,
+        follow_up: ids.follow.textContent,
+      };
+      copyText(JSON.stringify(analysis, null, 2), 'Análisis copiado.');
+    });
+    ids.copyAdvisorBtn.addEventListener('click', () => copyText(ids.advisorReply.textContent, 'Advisor copiado.'));
+
+    setExample('clinic');
+    analyzeLead();
+  </script>
+</body>
+</html>

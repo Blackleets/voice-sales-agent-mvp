@@ -1,0 +1,9 @@
+{
+  "channel": "whatsapp",
+  "customer_name": "Laura",
+  "business_type": "agencia",
+  "service_catalog": ["landing page", "bot de telegram", "automatizacion", "crm"],
+  "text": "Hola, necesito una landing para mi negocio y quiero algo rapido porque lanzo esta semana. Mi presupuesto ronda 300 dolares. Si me encaja, empezamos ya.",
+  "has_audio": true,
+  "transcript": "hola necesito una landing para mi negocio y quiero algo rapido porque lanzo esta semana mi presupuesto ronda 300 dolares si me encaja empezamos ya"
+}

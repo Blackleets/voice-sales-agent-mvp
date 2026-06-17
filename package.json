@@ -1,0 +1,19 @@
+{
+  "name": "voice-sales-agent-mvp",
+  "version": "0.3.0",
+  "private": false,
+  "description": "Lead analyzer + chat advisor comercial con memoria por lead y fallback heurístico/LLM.",
+  "keywords": [
+    "sales",
+    "leads",
+    "llm",
+    "advisor",
+    "automation",
+    "n8n"
+  ],
+  "scripts": {
+    "analyze": "python app.py sample_input.json",
+    "serve": "python serve.py",
+    "test": "python -m pytest tests/test_analysis.py tests/test_conversation.py tests/test_server.py -q"
+  }
+}

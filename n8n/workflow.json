@@ -1,0 +1,81 @@
+{
+  "id": "voice-sales-agent-mvp",
+  "name": "Voice Sales Agent MVP",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "voice-sales-agent",
+        "responseMode": "lastNode"
+      },
+      "id": "webhook-lead-in",
+      "name": "Webhook Lead In",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body || $json;\nconst transcript = body.transcript || body.text || '';\nreturn [{ json: {\n  channel: body.channel || 'whatsapp',\n  customer_name: body.customer_name || '',\n  business_type: body.business_type || 'general',\n  service_catalog: body.service_catalog || ['landing page', 'automatizacion', 'bot de telegram'],\n  text: body.text || transcript,\n  has_audio: Boolean(body.has_audio),\n  transcript\n}}];"
+      },
+      "id": "normalize-input",
+      "name": "Normalize Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:18087/analyze",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "run-mvp-engine",
+      "name": "Call MVP API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [790, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: $json }];"
+      },
+      "id": "parse-output",
+      "name": "Parse Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1060, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "id": "respond-json",
+      "name": "Respond JSON",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1320, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Lead In": {
+      "main": [[{ "node": "Normalize Input", "type": "main", "index": 0 }]]
+    },
+    "Normalize Input": {
+      "main": [[{ "node": "Call MVP API", "type": "main", "index": 0 }]]
+    },
+    "Call MVP API": {
+      "main": [[{ "node": "Parse Output", "type": "main", "index": 0 }]]
+    },
+    "Parse Output": {
+      "main": [[{ "node": "Respond JSON", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "voice-sales-agent-mvp-v1"
+}

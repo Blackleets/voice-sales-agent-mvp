@@ -1,0 +1,60 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="110" y1="70" x2="1180" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1020"/>
+      <stop offset="1" stop-color="#111A34"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="244" y1="133" x2="1030" y2="528" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#00D1B2"/>
+    </linearGradient>
+    <filter id="glow" x="0" y="0" width="1280" height="640" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="40" result="blur"/>
+      <feBlend in="SourceGraphic" in2="blur" mode="screen"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" rx="28" fill="url(#bg)"/>
+  <circle cx="1080" cy="110" r="170" fill="#7C5CFF" fill-opacity="0.12"/>
+  <circle cx="180" cy="580" r="210" fill="#00D1B2" fill-opacity="0.08"/>
+
+  <g opacity="0.32">
+    <path d="M140 182H1140" stroke="#B9C4FF" stroke-opacity="0.28" stroke-width="1"/>
+    <path d="M140 262H1140" stroke="#B9C4FF" stroke-opacity="0.18" stroke-width="1"/>
+    <path d="M140 342H1140" stroke="#B9C4FF" stroke-opacity="0.18" stroke-width="1"/>
+    <path d="M140 422H1140" stroke="#B9C4FF" stroke-opacity="0.18" stroke-width="1"/>
+    <path d="M140 502H1140" stroke="#B9C4FF" stroke-opacity="0.18" stroke-width="1"/>
+  </g>
+
+  <rect x="116" y="104" width="596" height="432" rx="24" fill="#0F1730" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="742" y="104" width="420" height="200" rx="24" fill="#0F1730" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="742" y="328" width="420" height="208" rx="24" fill="#0F1730" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <rect x="148" y="148" width="128" height="30" rx="15" fill="#7C5CFF" fill-opacity="0.16"/>
+  <text x="172" y="168" fill="#D9DFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">Voice · Sales · AI</text>
+
+  <text x="148" y="228" fill="white" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="54" font-weight="700">Voice Sales Agent MVP</text>
+  <text x="148" y="278" fill="#B9C4FF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24">Analiza leads, genera respuesta comercial y conserva memoria por lead.</text>
+  <text x="148" y="316" fill="#8F9BC7" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22">Fallback heurístico local + modo LLM OpenAI-compatible + advisor por chat.</text>
+
+  <g filter="url(#glow)">
+    <rect x="148" y="374" width="256" height="74" rx="20" fill="url(#accent)" fill-opacity="0.16" stroke="#B1FFE8" stroke-opacity="0.30"/>
+  </g>
+  <text x="176" y="408" fill="#EFFFFB" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">ANÁLISIS ESTRUCTURADO</text>
+  <text x="176" y="434" fill="white" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="28" font-weight="700">Prioriza y responde</text>
+
+  <rect x="430" y="374" width="250" height="74" rx="20" fill="#151F3F" stroke="#FFFFFF" stroke-opacity="0.10"/>
+  <text x="458" y="408" fill="#D7E1FF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">MEMORIA DEL LEAD</text>
+  <text x="458" y="434" fill="white" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="28" font-weight="700">Historial corto</text>
+
+  <text x="774" y="152" fill="white" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700">Salida comercial</text>
+  <rect x="774" y="176" width="124" height="34" rx="17" fill="#00D1B2" fill-opacity="0.14"/>
+  <text x="802" y="198" fill="#D5FFF7" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">close_score 78</text>
+  <text x="774" y="236" fill="#D9DFFF" font-family="Consolas, Menlo, monospace" font-size="18">intent: pedir precio / evaluar compra</text>
+  <text x="774" y="266" fill="#D9DFFF" font-family="Consolas, Menlo, monospace" font-size="18">priority: alta   urgency: alta</text>
+
+  <text x="774" y="378" fill="white" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700">Advisor reply</text>
+  <text x="774" y="418" fill="#D9DFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20">“Respóndele hoy con CTA concreto</text>
+  <text x="774" y="446" fill="#D9DFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20">y siguiente paso cerrado.”</text>
+  <text x="774" y="498" fill="#8F9BC7" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Local-first demo · HTTP API · web UI · n8n-ready</text>
+</svg>

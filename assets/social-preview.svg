@@ -1,0 +1,35 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="64" y1="64" x2="1216" y2="576" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#09101F"/>
+      <stop offset="1" stop-color="#132347"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="174" y1="146" x2="1106" y2="530" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#00D1B2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" rx="28" fill="url(#bg)"/>
+  <circle cx="1134" cy="132" r="140" fill="#7C5CFF" fill-opacity="0.12"/>
+  <circle cx="164" cy="520" r="180" fill="#00D1B2" fill-opacity="0.08"/>
+
+  <rect x="78" y="92" width="1124" height="456" rx="28" fill="#0F1730" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <rect x="122" y="136" width="188" height="34" rx="17" fill="url(#chip)" fill-opacity="0.18"/>
+  <text x="152" y="158" fill="#E7EAFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700">Lead intelligence for closers</text>
+
+  <text x="122" y="238" fill="white" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="64" font-weight="700">Voice Sales Agent MVP</text>
+  <text x="122" y="292" fill="#C3CCF9" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="26">Analiza leads, propone respuesta y guarda memoria corta por lead.</text>
+
+  <rect x="122" y="348" width="468" height="130" rx="22" fill="#141F40" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="154" y="388" fill="#D9DFFF" font-family="Consolas, Menlo, monospace" font-size="22">analysis_mode: auto</text>
+  <text x="154" y="422" fill="#D9DFFF" font-family="Consolas, Menlo, monospace" font-size="22">analysis_source: heuristic | llm</text>
+  <text x="154" y="456" fill="#D9DFFF" font-family="Consolas, Menlo, monospace" font-size="22">chat endpoint: /chat</text>
+
+  <rect x="650" y="154" width="494" height="324" rx="26" fill="#111A35" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="686" y="204" fill="white" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24" font-weight="700">Commercial output</text>
+  <text x="686" y="254" fill="#D9DFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24">• intent, urgency, priority, close score</text>
+  <text x="686" y="294" fill="#D9DFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24">• suggested reply + next action</text>
+  <text x="686" y="334" fill="#D9DFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24">• advisor follow-up based on memory</text>
+  <text x="686" y="398" fill="#8F9BC7" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18">OpenAI-compatible backend · local fallback · web UI · n8n hooks</text>
+</svg>
